@@ -366,7 +366,12 @@ describe('CSRF & request origin', () => {
   it('cookies are HttpOnly + SameSite=Strict and tokens are stored hashed', async () => {
     const c = new Client();
     const email = `cookie${Date.now()}@example.com`;
-    const r = await c.post('/api/auth/register', { name: 'Cookie Test', email, password: H.PW });
+    const r = await c.post('/api/auth/register', {
+      name: 'Cookie Test',
+      email,
+      password: H.PW,
+      phone: '08012345678',
+    });
     const sc = [].concat(r.headers['set-cookie']).join(';');
     assert.match(sc, /HttpOnly/);
     assert.match(sc, /SameSite=Strict/);
@@ -553,6 +558,7 @@ describe('Authentication & authorization', () => {
             name: 'Weak One',
             email: `w${Math.random().toString(36).slice(2)}@x.com`,
             password: pw,
+            phone: '08012345678',
           })
         ).status,
         422,

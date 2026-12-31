@@ -1275,7 +1275,13 @@
     var f = {
       name: h('input', { class: 'inp', autocomplete: 'name', maxlength: 60 }),
       email: h('input', { class: 'inp', type: 'email', autocomplete: 'email', maxlength: 254 }),
-      phone: h('input', { class: 'inp', type: 'tel', autocomplete: 'tel', maxlength: 20 }),
+      phone: h('input', {
+        class: 'inp',
+        type: 'tel',
+        autocomplete: 'tel',
+        maxlength: 20,
+        required: true,
+      }),
       pw: h('input', {
         class: 'inp',
         type: 'password',
@@ -1300,7 +1306,7 @@
         h('br'),
         OG.field('Full name', f.name),
         OG.field('Email', f.email),
-        OG.field('Phone (optional)', f.phone),
+        OG.field('Phone (required for verification)', f.phone),
         OG.field('Password (8+ characters, letters and numbers)', f.pw),
         OG.field('Referral code (optional)', f.ref),
       ],

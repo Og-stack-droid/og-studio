@@ -233,6 +233,7 @@ describe('Accounts', () => {
           name: 'Dup Dup',
           email: u.email.toUpperCase(),
           password: H.PW,
+          phone: '08012345678',
         })
       ).status,
       409

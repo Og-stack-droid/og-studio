@@ -104,6 +104,7 @@ describe('Names: no script, markup, links or tricks', () => {
         name,
         email: `ok${Math.random().toString(36).slice(2)}@example.com`,
         password: H.PW,
+        phone: '08012345678',
       });
       assert.equal(r.status, 201, name + ' ' + r.text);
     }
@@ -831,6 +832,7 @@ describe('Business-logic abuse', () => {
       name: 'Self Ref',
       email: a.email.replace('@', '2@'),
       password: H.PW,
+      phone: '08012345678',
       referral: code,
     });
     assert.ok([201, 409, 422].includes(r.status));

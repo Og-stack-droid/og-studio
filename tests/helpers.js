@@ -136,7 +136,7 @@ class Client {
 
 const PW = 'Str0ng-Passw0rd';
 let seq = 0;
-async function newUser({ unconfirmed, ...extra } = {}) {
+async function newUser({ unconfirmed, phone, ...extra } = {}) {
   const c = new Client();
   seq++;
   const email = extra.email || `user${seq}_${crypto.randomBytes(3).toString('hex')}@example.com`;
@@ -144,6 +144,7 @@ async function newUser({ unconfirmed, ...extra } = {}) {
     name: 'Test User',
     email,
     password: PW,
+    phone: phone === undefined ? `080${String(seq).padStart(8, '0')}` : phone,
     ...extra,
   });
   if (r.status !== 201) throw new Error('register failed: ' + r.text);

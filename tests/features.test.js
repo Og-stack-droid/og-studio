@@ -67,7 +67,24 @@ describe('Email verification by 6-digit code', () => {
       .pop();
     return m && (/\b(\d{6})\b/.exec(m.body) || [])[1];
   };
+  it('requires a deliverable phone number when creating an account', async () => {
+    const body = {
+      name: 'Phone Required',
+      email: `phone_required_${Date.now()}@example.com`,
+      password: H.PW,
+    };
+    const missing = await new Client().post('/api/auth/register', body);
+    assert.equal(missing.status, 422);
+    assert.equal(missing.json.field, 'Phone');
 
+    const invalid = await new Client().post('/api/auth/register', {
+      ...body,
+      email: `phone_invalid_${Date.now()}@example.com`,
+      phone: '1234567',
+    });
+    assert.equal(invalid.status, 422);
+    assert.equal(invalid.json.field, 'Phone');
+  });
   it('sign-up emails a code, and until it is entered the account cannot use the store', async () => {
     const u = await H.newUser({ unconfirmed: true });
     const code = codeFor(u.email);

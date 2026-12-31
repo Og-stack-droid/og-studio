@@ -234,7 +234,9 @@ module.exports = function register(r) {
       await botguard.check(b, c.ip);
       const email = V.email(b.email);
       const name = V.name(b.name, { min: 2, max: 60, label: 'Name' });
-      const phone = b.phone ? V.phone(b.phone, 'Phone', true) : '';
+      const phone = V.phone(b.phone, 'Phone');
+      if (!notify.intlPhone(phone))
+        throw V.bad('Phone', 'must be a valid number that can receive messages');
       const pwProblem = sec.passwordProblem(b.password, email);
       if (pwProblem) throw V.bad('Password', pwProblem.replace(/^Password\s*/i, ''));
       let referredBy = null;
