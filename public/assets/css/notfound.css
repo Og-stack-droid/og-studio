@@ -1,0 +1,54 @@
+@font-face {
+  font-family: Anton;
+  src: url(/assets/fonts/anton.woff) format('woff');
+  font-display: swap;
+}
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background: #000;
+  color: #fff;
+  font:
+    16px Inter,
+    system-ui,
+    sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+main img {
+  margin: 0 auto 20px;
+}
+h1 {
+  font:
+    400 clamp(90px, 20vw, 220px)/1 Anton,
+    Impact,
+    sans-serif;
+}
+p {
+  color: #8a8a8a;
+  margin: 8px 0 26px;
+}
+nav {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+a {
+  color: #000;
+  background: #fff;
+  text-decoration: none;
+  padding: 12px 24px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  border: 1px solid #fff;
+}
+a:hover {
+  background: #000;
+  color: #fff;
+}

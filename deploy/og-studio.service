@@ -1,0 +1,17 @@
+[Unit]
+Description=OG Studio store
+After=network.target
+
+[Service]
+User=og
+WorkingDirectory=/opt/og-studio
+EnvironmentFile=/opt/og-studio/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/og-studio/data /opt/og-studio/backups
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OG Studio — Design, Commerce &amp; Motion</title>
+<meta name="description" content="OG Studio is an independent studio crafting objects, interfaces and commerce with a black-and-white obsession.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="OG Studio">
+<meta property="og:description" content="Design, commerce &amp; motion. Built different. Worn quietly.">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body class="is-loading">
+<noscript><p class="nojs">OG Studio needs JavaScript for its 3D experience. <a href="/shop/">Visit the store →</a></p></noscript>
+
+<div id="loader" aria-live="polite" aria-label="Loading">
+  <div class="ld-center">
+    <svg class="ld-logo" viewBox="0 0 104 100" aria-hidden="true">
+      <circle class="ld-o" cx="38" cy="50" r="26" pathLength="1"/>
+      <path class="ld-g" d="M87.3 35.1A26 26 0 1 0 92 50H70" pathLength="1"/>
+    </svg>
+    <div class="ld-row"><span class="ld-name">OG STUDIO</span><span class="ld-count" id="ldCount">000</span></div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+  </div>
+  <div class="ld-curtain ld-top"></div><div class="ld-curtain ld-bot"></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="orb" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="OG Studio home"><img src="/assets/logo.svg" width="46" height="44" alt=""><span>OG STUDIO</span></a>
+  <nav aria-label="Primary">
+    <a href="#work" data-m>Work</a><a href="#studio" data-m>Studio</a><a href="#services" data-m>Services</a><a href="#contact" data-m>Contact</a>
+    <a href="/shop/login" data-m>Log in</a><a href="/shop/register" data-m>Sign up</a>
+    <a class="pill" href="/shop/" data-m>Enter the store <b>→</b></a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+  <section class="hero" id="top" data-morph="0" data-off="0,0" data-scale="1">
+    <p class="eyebrow reveal">Independent studio · Lagos</p>
+    <h1 class="mega" aria-label="OG Studio"><span class="line"><span>OG</span></span><span class="line"><span>STUDIO</span></span></h1>
+    <p class="lede reveal">We make objects, interfaces and commerce with a black-and-white obsession.</p>
+    <div class="hero-foot">
+      <a class="btn" href="/shop/" data-m><span>Shop the collection</span></a>
+      <a class="btn ghost" href="#work" data-m><span>See our work</span></a>
+      <div class="scroll"><i></i>Scroll</div>
+    </div>
+    <div class="hint">Move your cursor · the form is alive</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>DESIGN</span><span>COMMERCE</span><span>MOTION</span><span>OBJECTS</span><span>DESIGN</span><span>COMMERCE</span><span>MOTION</span><span>OBJECTS</span></div></div>
+
+  <section class="work" id="work" data-morph="1" data-off="0.28,0" data-scale="0.78">
+    <div class="sec-head"><span class="idx">01</span><h2 class="reveal">Selected work</h2></div>
+    <div class="cards">
+      <a class="card tilt reveal" href="/shop/products?category=outerwear" data-m><img src="/assets/products/p01-a.webp" alt="Void Hoodie" loading="lazy" width="800" height="1000"><div class="meta"><span>2026</span><h3>Void Collection</h3><p>Outerwear · Identity · Store</p></div></a>
+      <a class="card tilt reveal d1" href="/shop/products?category=tops" data-m><img src="/assets/products/p02-b.webp" alt="Mono Tee" loading="lazy" width="800" height="1000"><div class="meta"><span>2026</span><h3>Mono Series</h3><p>Essentials · Packaging</p></div></a>
+      <a class="card tilt reveal d2" href="/shop/products?category=footwear" data-m><img src="/assets/products/p06-a.webp" alt="Axis Runner" loading="lazy" width="800" height="1000"><div class="meta"><span>2025</span><h3>Axis Runner</h3><p>Footwear · Motion</p></div></a>
+      <a class="card tilt reveal d3" href="/shop/products?category=accessories" data-m><img src="/assets/products/p09-a.webp" alt="Chrono 01" loading="lazy" width="800" height="1000"><div class="meta"><span>2025</span><h3>Chrono 01</h3><p>Accessories · Product</p></div></a>
+    </div>
+  </section>
+
+  <section class="studio" id="studio" data-morph="2" data-off="-0.3,0" data-scale="0.82">
+    <div class="sec-head"><span class="idx">02</span><h2 class="reveal">The studio</h2></div>
+    <p class="manifesto" id="manifesto">We believe the best things are quiet. Two colours, no noise, every pixel and stitch accountable. We design what we would wear, ship what we would trust, and sweat the details nobody asked for.</p>
+    <div class="stats">
+      <div class="reveal"><b data-count="120">0</b><span>Pieces shipped</span></div>
+      <div class="reveal d1"><b data-count="36">0</b><span>States delivered to</span></div>
+      <div class="reveal d2"><b data-count="4800">0</b><span>Orders fulfilled</span></div>
+      <div class="reveal d3"><b data-count="100">0</b><span>% obsession</span></div>
+    </div>
+  </section>
+
+  <section class="services" id="services" data-morph="3" data-off="0.3,0" data-scale="0.8">
+    <div class="sec-head"><span class="idx">03</span><h2 class="reveal">Services</h2></div>
+    <ul class="svc">
+      <li class="reveal" data-m><span>01</span><h3>Brand &amp; identity</h3><p>Marks, systems and voice that hold up in monochrome.</p></li>
+      <li class="reveal" data-m><span>02</span><h3>Commerce</h3><p>Fast, secure storefronts that feel like a product, not a template.</p></li>
+      <li class="reveal" data-m><span>03</span><h3>Motion &amp; 3D</h3><p>Real-time worlds and objects that respond to touch.</p></li>
+      <li class="reveal" data-m><span>04</span><h3>Apparel &amp; objects</h3><p>Small runs, heavy fabrics, numbered pieces.</p></li>
+    </ul>
+  </section>
+
+  <section class="contact" id="contact" data-morph="0.4" data-off="0,0.05" data-scale="0.95">
+    <div class="sec-head"><span class="idx">04</span><h2 class="reveal">Let’s talk</h2></div>
+    <p class="big reveal">Have a project, a collab,<br>or a question about an order?</p>
+    <form id="contactForm" class="cform reveal" novalidate>
+      <label><span>Name</span><input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+      <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label class="wide"><span>Message</span><textarea name="message" rows="4" required minlength="10" maxlength="2000"></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit" data-m><span>Send message</span></button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div><img src="/assets/logo.svg" width="38" height="36" alt=""><span>© <span id="yr">2026</span> OG Studio. All rights reserved.</span></div>
+  <div class="links"><a href="/shop/">Store</a><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="/assets/js/gl.js"></script>
+<script src="/assets/js/portfolio.js"></script>
+</body>
+</html>

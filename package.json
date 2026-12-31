@@ -1,0 +1,20 @@
+{
+  "name": "og-studio",
+  "version": "1.0.0",
+  "description": "OG Studio — 3D portfolio, black & white PWA store and hidden admin. Zero dependencies.",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 tests/*.test.js",
+    "test:security": "node --disable-warning=ExperimentalWarning --test tests/security.test.js",
+    "test:e2e": "python3 tests/e2e/scenarios.py",
+    "test:functional": "node --disable-warning=ExperimentalWarning --test tests/functional.test.js",
+    "restore": "node --disable-warning=ExperimentalWarning scripts/restore.js",
+    "set-admin": "node --disable-warning=ExperimentalWarning scripts/set-admin.js",
+    "unlock-admin": "node --disable-warning=ExperimentalWarning scripts/set-admin.js --unlock",
+    "backup": "node --disable-warning=ExperimentalWarning scripts/backup.js"
+  }
+}

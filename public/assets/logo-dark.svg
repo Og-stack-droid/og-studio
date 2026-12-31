@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 100" role="img" aria-label="OG Studio">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="104" height="100">
+      <rect width="104" height="100" fill="#fff"/>
+      <path d="M87.3 35.1A26 26 0 1 0 92 50H70" fill="none" stroke="#000" stroke-width="19" stroke-linecap="butt" stroke-linejoin="miter"/>
+    </mask>
+  </defs>
+  <circle cx="38" cy="50" r="26" fill="none" stroke="#000" stroke-width="9" mask="url(#cut)"/>
+  <path d="M87.3 35.1A26 26 0 1 0 92 50H70" fill="none" stroke="#000" stroke-width="9" stroke-linecap="butt" stroke-linejoin="miter"/>
+</svg>
