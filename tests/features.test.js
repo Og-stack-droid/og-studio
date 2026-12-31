@@ -83,6 +83,80 @@ describe('Email verification by 6-digit code', () => {
     assert.equal((await u.c.post('/api/me/verify/code', { code })).json.already, true);
   });
 
+  it('allows phone sign-in and sends unconfirmed account codes to that phone', async () => {
+    const previous = {
+      smsUrl: cfg.SMS_WEBHOOK_URL,
+      smsToken: cfg.SMS_WEBHOOK_TOKEN,
+      whatsappUrl: cfg.WHATSAPP_WEBHOOK_URL,
+      whatsappToken: cfg.WHATSAPP_WEBHOOK_TOKEN,
+    };
+    const originalFetch = global.fetch;
+    const requests = [];
+    cfg.SMS_WEBHOOK_URL = 'https://sms.example.test/send';
+    cfg.SMS_WEBHOOK_TOKEN = 'sms-test-token';
+    cfg.WHATSAPP_WEBHOOK_URL = 'https://whatsapp.example.test/send';
+    cfg.WHATSAPP_WEBHOOK_TOKEN = 'whatsapp-test-token';
+    global.fetch = async (url, options) => {
+      requests.push({ url, options });
+      return { ok: true, status: 200 };
+    };
+    try {
+      const u = await H.newUser({ unconfirmed: true, phone: '09012345678' });
+      assert.equal(requests.length, 2, 'registration sends through both configured channels');
+      requests.length = 0;
+
+      db.run(
+        "UPDATE auth_codes SET created_at=created_at-61000 WHERE user_id=? AND kind='verify'",
+        u.id
+      );
+      const login = await new Client().post('/api/auth/login', {
+        email: '09012345678',
+        password: H.PW,
+      });
+      assert.equal(login.status, 200, login.text);
+      assert.equal(login.json.needsVerification, true);
+
+      const code = codeFor(u.email);
+      assert.match(code, /^\d{6}$/);
+      assert.equal(requests.length, 2);
+      for (const request of requests) {
+        const payload = JSON.parse(request.options.body);
+        assert.equal(payload.to, '+2349012345678');
+        assert.match(payload.text, new RegExp(`\\b${code}\\b`));
+        const token = request.url === 'https://sms.example.test/send' ? 'sms' : 'whatsapp';
+        assert.equal(request.options.headers.Authorization, `Bearer ${token}-test-token`);
+      }
+      assert.deepEqual(
+        requests.map((r) => r.url).sort(),
+        ['https://sms.example.test/send', 'https://whatsapp.example.test/send']
+      );
+      const messages = db.all(
+        "SELECT subject,body,sent FROM outbox WHERE to_addr=? AND subject IN ('SMS','WhatsApp') ORDER BY id DESC LIMIT 2",
+        '+2349012345678'
+      );
+      assert.deepEqual(messages.map((m) => m.subject).sort(), ['SMS', 'WhatsApp']);
+      assert.ok(messages.every((m) => m.sent === 1 && m.body.includes(code)));
+    } finally {
+      global.fetch = originalFetch;
+      cfg.SMS_WEBHOOK_URL = previous.smsUrl;
+      cfg.SMS_WEBHOOK_TOKEN = previous.smsToken;
+      cfg.WHATSAPP_WEBHOOK_URL = previous.whatsappUrl;
+      cfg.WHATSAPP_WEBHOOK_TOKEN = previous.whatsappToken;
+    }
+  });
+
+  it('rejects phone sign-in when multiple accounts share the same phone number', async () => {
+    const phone = '08012345678';
+    await H.newUser({ phone });
+    await H.newUser({ phone });
+    const login = await new Client().post('/api/auth/login', {
+      email: phone,
+      password: H.PW,
+    });
+    assert.equal(login.status, 401);
+    assert.equal(login.json.error || login.json.code, 'invalid_credentials');
+  });
+
   it('five wrong guesses cancel the code, and a new one can be asked for once a minute', async () => {
     const u = await H.newUser({ unconfirmed: true });
     const first = codeFor(u.email);

@@ -1036,9 +1036,9 @@
   }
   function afterAuth(r, next) {
     OG.setUser(r.user, r.csrf);
-    // A new account (or an old one that never confirmed) has to type the emailed code first.
+    // A new account (or an old one that never confirmed) has to type the verification code first.
     if (!r.user.emailVerified) {
-      OG.toast('We emailed you a 6-digit code');
+      OG.toast('We sent you a 6-digit verification code');
       OG.go(
         '/verify' + (next && next !== '/' ? '?next=' + encodeURIComponent('/shop' + next) : ''),
         true
@@ -1130,7 +1130,13 @@
 
   OG.route('/login', function (_, q) {
     if (OG.user) return (OG.go('/account', true), null);
-    var em = h('input', { class: 'inp', type: 'email', autocomplete: 'email', maxlength: 254 }),
+    var em = h('input', {
+        class: 'inp',
+        type: 'text',
+        autocomplete: 'username',
+        maxlength: 254,
+        placeholder: 'Email or phone number',
+      }),
       pw = h('input', {
         class: 'inp',
         type: 'password',
@@ -1207,7 +1213,7 @@
       tick();
       timer = setInterval(tick, 1000);
     }
-    // Typing a different email unlocks the box for that email; coming back to a locked one locks it again.
+    // Typing a different email or phone unlocks the box for that identifier.
     function sync() {
       var ts = locks()[em.value.trim().toLowerCase()] || 0;
       if (ts > Date.now()) lock(ts);
@@ -1221,7 +1227,7 @@
       [
         h('p', { class: 'muted' }, 'Sign in to start shopping at OG Studio.'),
         h('br'),
-        OG.field('Email', em),
+        OG.field('Email or phone', em),
         pwField,
         lockBox,
         codeF,
@@ -1326,7 +1332,7 @@
     );
   });
 
-  // Typing the 6-digit code that was emailed at sign-up.
+  // Typing the 6-digit code sent when signing up.
   OG.route('/verify', function () {
     if (!OG.user) return (OG.go('/login', true), null);
     if (OG.user.emailVerified) return (OG.go('/', true), null);
@@ -1337,7 +1343,11 @@
     page = authPage(
       'Confirm your email',
       [
-        h('p', { class: 'muted' }, 'We sent a 6-digit code to'),
+        h(
+          'p',
+          { class: 'muted' },
+          'We sent a 6-digit code to your email and, if phone delivery is enabled, your account phone.'
+        ),
         h('p', { class: 'c-key-email' }, OG.user.email),
         h('p', { class: 'muted' }, 'Type it below. It works for 15 minutes.'),
         h('br'),

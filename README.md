@@ -34,7 +34,7 @@ Serve over HTTPS via a reverse proxy, set `NODE_ENV=production` and `TRUST_PROXY
 `npm test` runs 176 tests: 94 first-wave attacks, 46 more hacker-style tests (`tests/hacker.test.js`: scanner paths, CORS, Host/request-smuggling, slowloris, JSON/compression bombs, session-cookie tampering, timing, credential stuffing, upload tricks, source scanning) and 36 functional tests. Names may only contain letters, numbers, spaces and `. , ' -`; `<` and `>` are refused in all text fields. Set `ALLOWED_HOSTS` in production.
 
 ## v3 additions
-- **Emails & alerts**: order status emails, owner alerts (new orders, returns, security) to `onakposehaogaga@gmail.com`. Set `SMTP_URL` and `SITE_URL` in `.env` so they really send. SMS: set `SMS_WEBHOOK_URL`/`SMS_WEBHOOK_TOKEN` (needs an SMS provider account).
+- **Emails & alerts**: order status emails, owner alerts (new orders, returns, security) to `onakposehaogaga@gmail.com`. Set `SMTP_URL` and `SITE_URL` in `.env` so they really send. Customers can sign in with their email or saved phone number. Verification codes also go to that saved phone when the SMS and/or WhatsApp webhook is configured: set `SMS_WEBHOOK_URL`/`SMS_WEBHOOK_TOKEN` and/or `WHATSAPP_WEBHOOK_URL`/`WHATSAPP_WEBHOOK_TOKEN`. Each HTTPS webhook receives `POST {to, text}` with an optional Bearer token. WhatsApp delivery requires a WhatsApp Business provider; the admin click-to-chat link remains separate.
 - **Email verification**, optional customer **2FA**, **sign out everywhere**.
 - **Shipping by state**, store pickup, ETA at checkout. Edit under Admin → Shipping zones.
 - **Returns**, invoices & packing slips (order dialog → Print), WhatsApp click-to-chat, abandoned-cart reminders, size guides, Journal (blog), gift codes.

@@ -38,6 +38,15 @@ const pub = (u) => ({
 const ORDER_CODE = /^OG-[0-9A-HJKMNP-TV-Z]{8}$/;
 const LIMIT = (name, max, windowMs) => ({ name, max, windowMs });
 
+function phoneLoginUser(value) {
+  const phone = notify.intlPhone(value);
+  if (!phone) return null;
+  const matches = all('SELECT id,phone FROM users WHERE phone<>?', '')
+    .filter((user) => notify.intlPhone(user.phone) === phone)
+    .slice(0, 2);
+  return matches.length === 1 ? get('SELECT * FROM users WHERE id=?', matches[0].id) : null;
+}
+
 function addr(a) {
   if (!a || typeof a !== 'object') throw V.bad('Address', 'is required');
   return {
@@ -262,7 +271,7 @@ module.exports = function register(r) {
         throw e;
       }
       const s = newSession(c, id);
-      codes.send({ id, email }, 'verify');
+      await codes.send({ id, email, phone }, 'verify');
       c.status = 201;
       return {
         user: pub(get('SELECT * FROM users WHERE id=?', id)),
@@ -277,11 +286,17 @@ module.exports = function register(r) {
     { noSession: true, limit: LIMIT('login', 12, 15 * 60e3) },
     async (c) => {
       await botguard.check(c.body, c.ip);
-      const email = V.email(c.body.email);
+      const identifier = V.str(c.body.email, {
+        min: 1,
+        max: 254,
+        label: 'Email or phone',
+      });
+      const u = identifier.includes('@')
+        ? get('SELECT * FROM users WHERE email=?', V.email(identifier))
+        : phoneLoginUser(V.phone(identifier, 'Email or phone'));
       const pw = typeof c.body.password === 'string' ? c.body.password : '';
       if (!pw || pw.length > 128)
         throw err(401, 'invalid_credentials', 'Incorrect email or password');
-      const u = get('SELECT * FROM users WHERE email=?', email);
       const paused = lockout.pausedFor('users', u);
       if (paused) {
         await sec.dummyVerify(pw);
@@ -327,7 +342,7 @@ module.exports = function register(r) {
       const s = newSession(c, u.id);
       // Not confirmed yet: send a fresh code (at most one a minute) and let the store show the code page.
       if (!u.email_verified) {
-        codes.send(u, 'verify');
+        await codes.send(u, 'verify');
         return { user: pub(u), csrf: s.csrf, needsVerification: true };
       }
       return { user: pub(u), csrf: s.csrf };
@@ -382,7 +397,7 @@ module.exports = function register(r) {
     // Customers are told plainly when there is no account for that email, so they know to sign up instead.
     // The 6-per-hour limit and the bot check above keep this from being used to scan for emails in bulk.
     if (!u) throw err(404, 'no_account', 'Please create an account');
-    if (u.status === 'active') codes.send(u, 'reset');
+    if (u.status === 'active') await codes.send(u, 'reset');
     return { ok: true };
   });
 

@@ -58,9 +58,9 @@ module.exports = function register(r) {
   r.post(
     '/api/me/verify/resend',
     { user: true, unverifiedOk: true, limit: LIMIT('vresend', 6, 3600e3) },
-    (c) => {
+    async (c) => {
       if (c.user.email_verified) return { ok: true, already: true };
-      codes.send(c.user, 'verify', { strict: true });
+      await codes.send(c.user, 'verify', { strict: true });
       return { ok: true };
     }
   );
