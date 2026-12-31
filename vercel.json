@@ -1,0 +1,20 @@
+{
+  "functions": {
+    "api/index.js": {
+      "runtime": "nodejs22.x",
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ],
+  "env": {
+    "NODE_ENV": "production",
+    "TRUST_PROXY": "1",
+    "DATA_DIR": "/tmp/og-data",
+    "SEED_DEMO": "1",
+    "ADMIN_USERNAME": "adminname",
+    "ADMIN_PATH": "/og-hq"
+  }
+}
